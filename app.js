@@ -47,7 +47,7 @@
 
   /* ---------- content phones ---------- */
   $("#phones").innerHTML = D.projects.map((p) => {
-    const im = imgs(p)[0];
+    const im = p.cover && safeUrl(p.cover) ? { src: p.cover, pos: p.coverPos } : imgs(p)[0];
     const motion = p.kind === "audio" || p.kind === "reels" ? `<span class="play"></span>` : "";
     const chip = p.sticker ? `<span class="chip">${esc(p.sticker)}</span>` : "";
     const screen = im

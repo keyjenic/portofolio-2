@@ -17,7 +17,7 @@ window.PORTFOLIO = {
   location: "Surabaya, Indonesia",
   photo: "./foto-profil.jpg", // foto utama (hero)
   photoAbout: "./foto-about.jpg", // foto di bagian About
-  photoSkills: "./foto-kerja.jpg", // foto di bagian Keahlian
+  photoSkills: "./foto-skills.jpg", // foto di bagian Keahlian
   photoContact: "./foto-contact.jpg", // foto di bagian Kontak
   // Bidang utama (tampil sebagai tombol cokelat)
   expertise: ["Social media management", "Content creation", "Live hosting", "MC & moderator", "UX research"],
@@ -152,7 +152,7 @@ window.PORTFOLIO = {
       ],
       result: "",
       images: [
-        { src: "./reels-cover.jpg", caption: "Tonton reels lengkapnya lewat tautan di bawah" }
+        { src: "./reels-kerja.jpg", caption: "Saat bekerja selama magang di Simetrie" }
       ],
       links: [{ label: "Tonton reels", url: "https://www.instagram.com/reel/DYzOL98J1g1/" }]
     },
@@ -180,6 +180,7 @@ window.PORTFOLIO = {
     {
       id: "event",
       kind: "stage",
+      cover: "./mc-gown.jpg", coverPos: "72% center", // foto di kartu ponsel saja
       title: "MC & Moderator",
       subtitle: "Plus koordinator acara & sponsorship",
       category: "Event & Public Speaking",
