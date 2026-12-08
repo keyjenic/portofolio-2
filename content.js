@@ -180,7 +180,7 @@ window.PORTFOLIO = {
     {
       id: "event",
       kind: "stage",
-      cover: "./mc-gown.jpg", coverPos: "72% center", // foto di kartu ponsel saja
+      cover: "./mc-dbl-2024.jpg", // foto di kartu ponsel: MC di DBL 2024
       title: "MC & Moderator",
       subtitle: "Plus koordinator acara & sponsorship",
       category: "Event & Public Speaking",
