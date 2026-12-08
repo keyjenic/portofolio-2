@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kezia Manalu · Portofolio</title>
+<meta name="claude:search" content="Website portofolio Social Media Specialist dan Content Creator bergaya UGC portfolio ala agency Gen Z. Huruf besar kondensed berwarna pink, aksen tulisan script, panel hitam dan putih, mockup ponsel berisi karya, case study, foto saat menjadi MC, publikasi jurnal, dan kartu keahlian untuk tim. Pengunjung bisa membuka detail setiap karya.">
+<meta name="description" content="Portofolio Social Media Specialist & Content Creator">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="draft" id="draft" hidden>
+  <span>Mode draf: <b id="todoCount">0</b> bagian bertanda <mark class="todo-chip">Lengkapi</mark> masih perlu diisi di <code>content.js</code>.</span>
+  <button type="button" id="draftClose" aria-label="Tutup pemberitahuan">Tutup</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home"><span class="script" id="brandScript"></span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu">
+    <a href="#about">Who am I</a>
+    <a href="#work">My work</a>
+    <a href="#case">Case study</a>
+    <a href="#experience">Experience</a>
+    <a href="#stage">On stage</a>
+    <a href="#contact" class="menu-cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero wrap">
+    <p class="hero-script script" id="heroScript"></p>
+    <h1 class="hero-word" aria-label="Portfolio"><span>PORT</span><span class="gap"></span><span>FOLIO</span></h1>
+    <div class="hero-photo" id="heroPhoto" role="img" aria-label="Foto Kezia">
+      <span class="sticker s1" id="heroStatus"></span>
+      <span class="sticker s2">ex-intern @ agency</span>
+    </div>
+    <div class="hero-foot">
+      <div>
+        <p class="hero-name" id="heroName"></p>
+        <p class="hero-role" id="heroRole"></p>
+        <p class="hero-lead" id="heroIntro"></p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn pink" href="#work">Lihat karya</a>
+        <a class="btn line" id="heroCv" href="#contact">Lihat CV</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- WHO AM I -->
+  <section id="about" class="dark">
+    <div class="wrap who">
+      <div class="who-text">
+        <h2 class="big pink-t">Who am I</h2>
+        <div id="aboutText"></div>
+        <div class="stats" id="facts"></div>
+        <p class="mini-label">Pernah berkarya bersama</p>
+        <div class="logos" id="places"></div>
+      </div>
+      <div class="who-photo" id="aboutPhoto" role="img" aria-label="Foto Kezia"><span class="script">get to know me</span></div>
+    </div>
+  </section>
+
+  <!-- MY NICHE -->
+  <section id="skills" class="light">
+    <div class="wrap niche">
+      <ul class="niche-pills" id="expertise"></ul>
+      <div class="niche-photo" id="skillsPhoto" role="img" aria-label="Kezia saat bekerja"></div>
+      <div class="niche-text">
+        <h2 class="big pink-t">My niche</h2>
+        <p>Social media specialist yang nyaman di balik layar <em>dan</em> di depan kamera: dari content plan dan copy sampai live hosting.</p>
+        <ul class="ticks" id="skillsList"></ul>
+        <p class="tools" id="tools"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT (phones) -->
+  <section id="work" class="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="big pink-t">Content</h2>
+        <p>Karya asli dari magang, organisasi, dan riset. Ketuk ponsel untuk melihat detail dan tautan aslinya.</p>
+      </div>
+      <div class="phones" id="phones"></div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <div id="case" class="cases"></div>
+
+  <!-- ON STAGE -->
+  <section id="stage" class="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="big pink-t">On stage</h2>
+        <p id="stageText"></p>
+      </div>
+      <div class="stage-grid" id="stageGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="big pink-t">Experience</h2>
+        <p>Diurutkan dari yang paling relevan untuk social media dan konten.</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- PUBLICATION -->
+  <section id="writing" class="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="big pink-t">Published</h2>
+        <p>Riset UI/UX yang terbit di jurnal ilmiah, dengan namaku sebagai penulis pertama.</p>
+      </div>
+      <div id="articles"></div>
+    </div>
+  </section>
+
+  <!-- WHAT I BRING -->
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 class="big pink-t">What I bring</h2>
+        <p>Yang bisa langsung aku kerjakan di tim social media kamu.</p>
+      </div>
+      <div class="offer" id="offer"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="light">
+    <div class="wrap contact">
+      <div>
+        <h2 class="together"><span class="script">Let's work</span><span class="big pink-t">Together</span></h2>
+        <p class="contact-lead">Terbuka untuk posisi Social Media Specialist, Content Creator, dan Content Creative.</p>
+        <div class="contact-row" id="contactRow"></div>
+        <p class="copied" id="copied" role="status" aria-live="polite"></p>
+      </div>
+      <div class="contact-photo" id="contactPhoto" role="img" aria-label="Kezia saat menjadi MC"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span id="footName"></span>
+  <a href="#home">Kembali ke atas ↑</a>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="x" type="button" data-close aria-label="Tutup detail">Tutup</button>
+    <div class="sheet-media" id="mMedia"></div>
+    <div class="sheet-body">
+      <p class="tag" id="mCat"></p>
+      <h2 id="mTitle"></h2>
+      <p class="sub" id="mSub"></p>
+      <div id="mContent"></div>
+      <div class="sheet-nav">
+        <button type="button" class="btn line" id="mPrev">Sebelumnya</button>
+        <button type="button" class="btn line" id="mNext">Berikutnya</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
