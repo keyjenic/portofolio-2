@@ -25,7 +25,8 @@
   $("#footName").textContent = (realName || "Portofolio") + " · " + D.role;
   setBg("#heroPhoto", D.photo);
   setBg("#aboutPhoto", D.photoAbout || D.photo);
-  setBg("#skillsPhoto", D.photoSkills);
+  const cut = $("#nicheCut");
+  if (cut && safeUrl(D.photoNiche)) cut.src = D.photoNiche;
   setBg("#contactPhoto", D.photoContact);
   const cv = safeUrl(D.contact.cv);
   const heroCv = $("#heroCv");
@@ -41,10 +42,14 @@
   $("#places").innerHTML = (D.places || []).map((x) => `<span>${esc(x)}</span>`).join("");
 
   /* ---------- niche ---------- */
-  $("#expertise").innerHTML = (D.expertise || []).map((x) => `<li>${esc(x)}</li>`).join("");
+  const half = Math.ceil((D.expertise || []).length / 2);
+  $("#nicheL").innerHTML = (D.expertise || []).slice(0, half).map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#nicheR").innerHTML = (D.expertise || []).slice(half).map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#nicheLead").innerHTML = t(D.nicheLead);
   $("#skillsList").innerHTML = D.skills.map((x) => `<li>${esc(x)}</li>`).join("");
   $("#tools").innerHTML = t(D.tools);
 
+  const metrics = (p) => (p.metrics || []).map((m) => `<span><b>${t(m.value)}</b> ${esc(m.label)}</span>`).join("");
   /* ---------- content phones ---------- */
   $("#phones").innerHTML = D.projects.map((p) => {
     const im = p.cover && safeUrl(p.cover) ? { src: p.cover, pos: p.coverPos } : imgs(p)[0];
@@ -52,13 +57,66 @@
     const chip = p.sticker ? `<span class="chip">${esc(p.sticker)}</span>` : "";
     const screen = im
       ? `<span class="screen" style="${bg(im.src, im.pos)}">${chip}${motion}</span>`
-      : `<span class="screen reel">${chip}<span class="word">${esc(p.kind === "reels" ? "Reels" : p.title)}</span><span class="play"></span></span>`;
+      : `<span class="screen reel">${chip}<span class="word">${esc(p.word || (p.kind === "reels" ? "Reels" : p.title))}</span><span class="play"></span></span>`;
     return `<button class="ph" type="button" data-open="${esc(p.id)}" aria-label="Detail ${esc(p.title)}">
       ${screen}
       <span class="label">${esc(p.title)}</span>
       <span class="desc">${esc(p.category)}</span>
+      ${p.metrics ? `<span class="met">${metrics(p)}</span>` : ""}
     </button>`;
   }).join("");
+
+  /* ---------- results dashboard ---------- */
+  const bars = (list, scale) => `<div class="bars">${(list || []).map((b) => {
+    const w = Math.max(2, Math.min(100, (b.value / scale) * 100));
+    return `<div class="bar" title="${esc(b.label)}: ${esc(b.text)}"><span class="bl">${esc(b.label)}</span><span class="track"><span class="fill" style="width:${w}%"></span></span><b>${esc(b.text)}</b></div>`;
+  }).join("")}</div>`;
+  const R = D.results || {};
+  $("#dash").innerHTML = ["reel", "live"].filter((k) => R[k]).map((k) => {
+    const r = R[k];
+    return `<article class="dcard">
+      <p class="dnote">${esc(r.note)}</p>
+      <h3>${esc(r.title)}</h3>
+      <p class="hero-num"><b>${esc(r.hero.value)}</b><span>${esc(r.hero.label)}</span></p>
+      <div class="tiles">${r.tiles.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>
+      ${bars(r.bars, r.scale)}
+      ${r.quote ? `<blockquote class="dquote">${esc(r.quote)}<cite>${esc(r.quoteBy)}</cite></blockquote>` : ""}
+      <p class="dfoot">${esc(r.foot)}</p>
+      ${safeUrl(r.url) ? ext(r.url, "Tonton reels-nya") : ""}
+    </article>`;
+  }).join("");
+
+  /* ---------- content plan ---------- */
+  const P = D.plan;
+  if (P) {
+    $("#planLead").textContent = P.lead;
+    const max = (l) => Math.max(...l.map((x) => x.value));
+    const hbars = (title, l, unit) => `<div class="pchart"><h3>${esc(title)}</h3>${l.map((x) => `<div class="bar" title="${esc(x.label)}: ${x.value} ${esc(unit)}"><span class="bl">${esc(x.label)}</span><span class="track"><span class="fill" style="width:${(x.value / max(l)) * 100}%"></span></span><b>${x.value}</b></div>`).join("")}</div>`;
+    $("#planBody").innerHTML = `
+      <div class="pcharts">
+        ${hbars("Mix konten sebulan", P.mix, "slot")}
+        ${hbars("Pilar konten Instagram", P.pillars, "konten")}
+      </div>
+      <div class="pside">
+        <h3>KPI yang dikejar</h3>
+        <ol class="kpi">${P.kpi.map((k) => `<li><b>${esc(k.title)}</b><span>${esc(k.text)}</span></li>`).join("")}</ol>
+        ${(P.topics||[]).length ? `<h3>Contoh topik di kalender</h3><ul class="topics">${P.topics.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${safeUrl(P.url) ? ext(P.url, "Buka content plan lengkap", "pink") : ""}
+      </div>`;
+  }
+
+  /* ---------- recognition ---------- */
+  const G = D.recognition;
+  if (G) {
+    $("#recog").innerHTML = `
+      <div class="recog-img" style="${bg(G.image)}" role="img" aria-label="Kezia menerima sertifikat magang dari Simetrie"></div>
+      <div>
+        <h2 class="together"><span class="script">proof of</span><span class="big pink-t">Recognition</span></h2>
+        ${G.score ? `<p class="rscore"><b>${esc(G.score)}</b><span>${esc(G.scoreLabel || "")}</span></p>` : ""}
+        <blockquote class="rq">“${esc(G.quote)}”</blockquote>
+        <p class="rby">${esc(G.by)}</p>
+      </div>`;
+  }
 
   /* ---------- case studies ---------- */
   $("#case").innerHTML = (D.caseStudies || []).map((c, i) => {
@@ -73,7 +131,7 @@
           <h2 class="case-title"><span class="big">Case</span><span class="script">Study</span></h2>
           <p class="case-name">${esc(p.title)} · ${esc(p.subtitle)}</p>
           <p class="case-text">${esc(c.text)}</p>
-          <div class="case-stats">${c.stats.map((s) => `<div><b>${esc(s.big)}</b><span>${esc(s.small)}</span></div>`).join("")}</div>
+          <div class="case-stats">${c.stats.map((s) => `<div><b>${t(s.big)}</b><span>${esc(s.small)}</span></div>`).join("")}</div>
           <div class="case-cta">
             <button class="btn ${dark ? "pink" : "ink"}" type="button" data-open="${esc(p.id)}">Lihat detail</button>
             ${links.map((l) => ext(l.url, l.label)).join("")}
@@ -107,17 +165,18 @@
   /* ---------- publication ---------- */
   $("#articles").innerHTML = (D.articles || []).map((a) => {
     const url = safeUrl(a.url);
-    const cis = byId("cis");
+    const det = a.detail && byId(a.detail);
     return `<article class="pub">
       <div class="pub-shot" style="${bg(a.image)}" role="img" aria-label="Screenshot ${esc(a.title)}"></div>
       <div>
         <p class="tag">${t(a.outlet)}</p>
-        <h3>${t(a.title)}</h3>
+        <h3${(a.title || "").length > 120 ? ' class="long"' : ""}>${t(a.title)}</h3>
         <p>${t(a.date)}</p>
-        <div class="pub-stats"><span>Penulis pertama</span><span>SINTA 3</span><span>Riset UI/UX</span></div>
+        ${a.blurb ? `<p class="pub-blurb">${t(a.blurb)}</p>` : ""}
+        <div class="pub-stats">${(a.stats || []).map((s) => `<span>${esc(s)}</span>`).join("")}</div>
         <div class="case-cta">
           ${url ? ext(url, "Baca artikel", "ink") : ""}
-          ${cis ? `<button class="btn line" type="button" data-open="cis">Detail riset</button>` : ""}
+          ${det ? `<button class="btn line" type="button" data-open="${esc(a.detail)}">Detail riset</button>` : ""}
         </div>
       </div>
     </article>`;
@@ -161,12 +220,13 @@
     $("#mMedia").innerHTML = im.length
       ? `<div class="slides" id="slides" tabindex="0" aria-label="Galeri karya">${im.map((x, k) => `<figure><img src="${esc(x.src)}" alt="${esc(cap(x.caption) || p.title + " " + (k + 1))}" loading="lazy">${x.caption ? `<figcaption>${t(x.caption)}</figcaption>` : ""}</figure>`).join("")}</div>
          ${im.length > 1 ? `<div class="slide-ctl"><button type="button" data-s="-1">← Sebelumnya</button><span id="slideNo">1 / ${im.length}</span><button type="button" data-s="1">Berikutnya →</button></div>` : ""}`
-      : `<div class="empty-media"><b>${esc(p.kind === "reels" ? "Reels" : p.title)}</b><small>${esc(p.category)}</small></div>`;
+      : `<div class="empty-media"><b>${esc(p.word || (p.kind === "reels" ? "Reels" : p.title))}</b><small>${esc(p.category)}</small></div>`;
     const links = (p.links || []).filter((l) => safeUrl(l.url));
     $("#mContent").innerHTML = `
       <p>${t(p.summary)}</p>
       ${p.context ? `<h3>Konteks</h3><p>${t(p.context)}</p>` : ""}
       <h3>Yang aku kerjakan</h3><ul>${p.did.map((x) => `<li>${t(x)}</li>`).join("")}</ul>
+      ${p.metrics ? `<h3>Performa</h3><p class="met">${metrics(p)}</p>` : ""}
       ${p.result ? `<h3>Hasil</h3><p>${t(p.result)}</p>` : ""}
       ${links.length ? `<div class="links">${links.map((l, k) => ext(l.url, l.label, k ? "line" : "pink")).join("")}</div>` : ""}`;
     $("#mPrev").textContent = "← " + D.projects[(i - 1 + N) % N].title;

@@ -24,6 +24,7 @@
   <nav id="menu" class="menu">
     <a href="#about">Who am I</a>
     <a href="#work">My work</a>
+    <a href="#results">Results</a>
     <a href="#case">Case study</a>
     <a href="#experience">Experience</a>
     <a href="#stage">On stage</a>
@@ -70,13 +71,25 @@
   </section>
 
   <!-- MY NICHE -->
-  <section id="skills" class="light">
-    <div class="wrap niche">
-      <ul class="niche-pills" id="expertise"></ul>
-      <div class="niche-photo" id="skillsPhoto" role="img" aria-label="Kezia saat bekerja"></div>
-      <div class="niche-text">
-        <h2 class="big pink-t">My niche</h2>
-        <p>Social media specialist yang nyaman di balik layar <em>dan</em> di depan kamera: dari content plan dan copy sampai live hosting.</p>
+  <section id="skills" class="niche-sec">
+    <div class="wrap">
+      <div class="nstage">
+        <h2 class="ntitle" aria-label="My niche and specialties"><span class="l1">My <span class="script">Niche</span> &amp;</span><span class="l2">Specialties</span></h2>
+        <ul class="npills nl" id="nicheL"></ul>
+        <div class="nfig">
+          <span class="nblob" aria-hidden="true"></span>
+          <span class="nring" aria-hidden="true"></span>
+          <img class="ncut" id="nicheCut" alt="Kezia" loading="lazy">
+          <span class="nspark k1" aria-hidden="true">✦</span>
+          <span class="nspark k2" aria-hidden="true">✦</span>
+          <span class="nspark k3" aria-hidden="true">✦</span>
+          <span class="ntag t1" aria-hidden="true">content creator ✦</span>
+          <span class="ntag t2" aria-hidden="true">on cam, always</span>
+        </div>
+        <ul class="npills nr" id="nicheR"></ul>
+      </div>
+      <div class="nbelow">
+        <p class="nlead" id="nicheLead"></p>
         <ul class="ticks" id="skillsList"></ul>
         <p class="tools" id="tools"></p>
       </div>
@@ -88,14 +101,36 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="big pink-t">Content</h2>
-        <p>Karya asli dari magang, organisasi, dan riset. Ketuk ponsel untuk melihat detail dan tautan aslinya.</p>
+        <p>Bukan mockup, ini karya asli. Dari reels FYP dan live selling di agency sampai podcast di Spotify. Geser, lalu tap ponselnya buat lihat detail dan link aslinya.</p>
       </div>
       <div class="phones" id="phones"></div>
     </div>
   </section>
 
+  <!-- RESULTS -->
+  <section id="results" class="light results-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="together"><span class="script">the numbers</span><span class="big pink-t">Don't Lie</span></h2>
+        <p>Angka asli dari insight Instagram dan dashboard TikTok Shop LIVE. Bukan perkiraan, bukan dibulatkan ke atas.</p>
+      </div>
+      <div class="dash" id="dash"></div>
+    </div>
+  </section>
+
   <!-- CASE STUDIES -->
   <div id="case" class="cases"></div>
+
+  <!-- CONTENT PLAN -->
+  <section id="plan" class="dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="big pink-t">Content Plan</h2>
+        <p id="planLead"></p>
+      </div>
+      <div class="plan" id="planBody"></div>
+    </div>
+  </section>
 
   <!-- ON STAGE -->
   <section id="stage" class="light">
@@ -113,7 +148,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="big pink-t">Experience</h2>
-        <p>Diurutkan dari yang paling relevan untuk social media dan konten.</p>
+        <p>Perjalanan singkat yang membentuk caraku bikin konten, dari agency sampai organisasi kampus.</p>
       </div>
       <ol class="timeline" id="timeline"></ol>
     </div>
@@ -124,7 +159,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 class="big pink-t">Published</h2>
-        <p>Riset UI/UX yang terbit di jurnal ilmiah, dengan namaku sebagai penulis pertama.</p>
+        <p>Bukti kalau aku suka ngulik data: dua artikel terbit di jurnal ilmiah SINTA 3, satu tentang UI/UX dan satu tentang strategi adopsi digital. Di salah satunya, namaku tercantum sebagai penulis pertama.</p>
       </div>
       <div id="articles"></div>
     </div>
@@ -135,10 +170,15 @@
     <div class="wrap">
       <div class="sec-head center">
         <h2 class="big pink-t">What I bring</h2>
-        <p>Yang bisa langsung aku kerjakan di tim social media kamu.</p>
+        <p>Masukkan aku ke tim kamu, dan ini yang langsung bisa aku pegang.</p>
       </div>
       <div class="offer" id="offer"></div>
     </div>
+  </section>
+
+  <!-- RECOGNITION -->
+  <section id="recognition" class="light">
+    <div class="wrap recog" id="recog"></div>
   </section>
 
   <!-- CONTACT -->
@@ -146,7 +186,7 @@
     <div class="wrap contact">
       <div>
         <h2 class="together"><span class="script">Let's work</span><span class="big pink-t">Together</span></h2>
-        <p class="contact-lead">Terbuka untuk posisi Social Media Specialist, Content Creator, dan Content Creative.</p>
+        <p class="contact-lead">Lagi cari Social Media Specialist, Content Creator, atau Content Creative yang siap gas dari hari pertama? Yuk ngobrol, aku balas secepatnya.</p>
         <div class="contact-row" id="contactRow"></div>
         <p class="copied" id="copied" role="status" aria-live="polite"></p>
       </div>
